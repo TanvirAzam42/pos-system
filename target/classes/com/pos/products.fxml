@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox spacing="16" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pos.controller.ProductController"
+      stylesheets="@styles.css">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- LEFT: Table -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <HBox spacing="10">
+            <Label text="Products" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search..." prefWidth="200"/>
+        </HBox>
+
+        <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"       prefWidth="50"/>
+                <TableColumn fx:id="colName"     text="Name"     prefWidth="180"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="120"/>
+                <TableColumn fx:id="colPrice"    text="Price"    prefWidth="100"/>
+                <TableColumn fx:id="colStock"    text="Stock"    prefWidth="80"/>
+            </columns>
+            <placeholder><Label text="No products yet — add one using the form"/></placeholder>
+        </TableView>
+    </VBox>
+
+    <Separator orientation="VERTICAL"/>
+
+    <!-- RIGHT: Form -->
+    <VBox spacing="14" prefWidth="300">
+        <Label text="Product Details" styleClass="section-title"/>
+
+        <Label text="Product Name *" styleClass="form-label"/>
+        <TextField fx:id="nameField" promptText="e.g. Notebook A4"/>
+
+        <Label text="Category" styleClass="form-label"/>
+        <TextField fx:id="categoryField" promptText="e.g. Stationery"/>
+
+        <Label text="Price (₹) *" styleClass="form-label"/>
+        <TextField fx:id="priceField" promptText="e.g. 55.00"/>
+
+        <Label text="Stock Quantity *" styleClass="form-label"/>
+        <TextField fx:id="stockField" promptText="e.g. 100"/>
+
+        <Separator/>
+
+        <HBox spacing="8">
+            <Button text="Add Product"    onAction="#handleAdd"    styleClass="btn-primary"    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+        <HBox spacing="8">
+            <Button fx:id="updateBtn" text="Update"  onAction="#handleUpdate" styleClass="btn-sm" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button fx:id="deleteBtn" text="Delete"  onAction="#handleDelete" styleClass="btn-danger-sm" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+        <Button text="Clear Form" onAction="#handleClear" maxWidth="Infinity"/>
+
+        <Label fx:id="statusLabel" text="" wrapText="true"/>
+    </VBox>
+</HBox>

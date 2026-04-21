@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pos.controller.BillingController"
+            stylesheets="@styles.css">
+
+    <!-- TOP: Search + Filter bar -->
+    <top>
+        <HBox spacing="10" styleClass="top-bar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label text="Search:" styleClass="bar-label"/>
+            <TextField fx:id="searchField" promptText="Type product name..." prefWidth="250"/>
+            <Label text="Category:" styleClass="bar-label"/>
+            <ComboBox fx:id="categoryFilter" prefWidth="140"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Payment:" styleClass="bar-label"/>
+            <ComboBox fx:id="paymentCombo" prefWidth="150"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Products (left) + Cart (right) -->
+    <center>
+        <HBox spacing="12" style="-fx-padding: 12 16 0 16;">
+
+            <!-- LEFT: Product table -->
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="Products" styleClass="section-title"/>
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colProdName"     text="Name"     prefWidth="200"/>
+                        <TableColumn fx:id="colProdCategory" text="Category" prefWidth="120"/>
+                        <TableColumn fx:id="colProdPrice"    text="Price"    prefWidth="100"/>
+                        <TableColumn fx:id="colProdStock"    text="Stock"    prefWidth="80"/>
+                    </columns>
+                    <placeholder><Label text="No products found"/></placeholder>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="+ Add to Cart" onAction="#handleAddToCart" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+
+            <!-- RIGHT: Cart -->
+            <VBox spacing="8" prefWidth="380">
+                <Label text="Cart" styleClass="section-title"/>
+                <TableView fx:id="cartTable" VBox.vgrow="ALWAYS" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colCartName"  text="Item"       prefWidth="140"/>
+                        <TableColumn fx:id="colCartQty"   text="Qty"        prefWidth="50"/>
+                        <TableColumn fx:id="colCartPrice" text="Unit Price" prefWidth="90"/>
+                        <TableColumn fx:id="colCartTotal" text="Total"      prefWidth="90"/>
+                    </columns>
+                    <placeholder><Label text="Cart is empty"/></placeholder>
+                </TableView>
+
+                <!-- Qty controls -->
+                <HBox spacing="8">
+                    <Button text="+ Qty"  onAction="#handleIncreaseQty" styleClass="btn-sm"/>
+                    <Button text="- Qty"  onAction="#handleDecreaseQty" styleClass="btn-sm"/>
+                    <Button text="Remove" onAction="#handleRemoveFromCart" styleClass="btn-danger-sm"/>
+                    <Button text="Clear"  onAction="#handleClearCart" styleClass="btn-sm"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Totals -->
+                <GridPane hgap="12" vgap="6">
+                    <Label text="Subtotal:"    GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="total-label"/>
+                    <Label fx:id="subtotalLabel" text="₹0.00" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="total-value"/>
+                    <Label text="GST (18%):"   GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="total-label"/>
+                    <Label fx:id="taxLabel"    text="₹0.00" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="total-value"/>
+                    <Label text="Grand Total:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="grand-label"/>
+                    <Label fx:id="grandTotalLabel" text="₹0.00" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="grand-value"/>
+                </GridPane>
+
+                <Button text="CHECKOUT" onAction="#handleCheckout"
+                        maxWidth="Infinity" styleClass="btn-checkout"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- BOTTOM: Status bar -->
+    <bottom>
+        <HBox styleClass="status-bar">
+            <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+            <Label fx:id="statusLabel" text="Ready — double-click a product or press Add to Cart"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="16" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pos.controller.ReportsController"
+      stylesheets="@styles.css">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Sales Reports" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh Charts" onAction="#handleRefresh" styleClass="btn-sm"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Daily Revenue Bar Chart -->
+        <VBox HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="Revenue — Last 7 Days" styleClass="form-label"/>
+            <BarChart fx:id="dailyChart" VBox.vgrow="ALWAYS" animated="true">
+                <xAxis><CategoryAxis fx:id="dailyXAxis" label="Date"/></xAxis>
+                <yAxis><NumberAxis fx:id="dailyYAxis" label="Revenue (₹)"/></yAxis>
+            </BarChart>
+        </VBox>
+
+        <!-- Category Pie Chart -->
+        <VBox prefWidth="320" spacing="8">
+            <Label text="Revenue by Category" styleClass="form-label"/>
+            <PieChart fx:id="categoryChart" VBox.vgrow="ALWAYS" animated="true"
+                      labelsVisible="true" legendVisible="true"/>
+        </VBox>
+    </HBox>
+</VBox>

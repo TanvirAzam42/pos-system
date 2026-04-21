@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pos.controller.SalesController"
+      stylesheets="@styles.css">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label text="Sales History" styleClass="section-title"/>
+
+    <!-- Summary cards row -->
+    <HBox spacing="16">
+        <VBox styleClass="summary-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Revenue" styleClass="card-label"/>
+            <Label fx:id="totalRevenueLabel" text="₹0.00" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="summary-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Sales" styleClass="card-label"/>
+            <Label fx:id="totalSalesLabel" text="0" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="summary-card" HBox.hgrow="ALWAYS">
+            <Label text="Avg Sale Value" styleClass="card-label"/>
+            <Label fx:id="avgSaleLabel" text="₹0.00" styleClass="card-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- Date filter row -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="From:" styleClass="bar-label"/>
+        <DatePicker fx:id="fromDate"/>
+        <Label text="To:" styleClass="bar-label"/>
+        <DatePicker fx:id="toDate"/>
+        <Button text="Filter"   onAction="#handleFilter"  styleClass="btn-sm"/>
+        <Button text="Show All" onAction="#handleLoadAll" styleClass="btn-sm"/>
+    </HBox>
+
+    <!-- Sales table -->
+    <TableView fx:id="salesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"      text="Sale #"  prefWidth="70"/>
+            <TableColumn fx:id="colDate"    text="Date"    prefWidth="180"/>
+            <TableColumn fx:id="colPayment" text="Payment" prefWidth="120"/>
+            <TableColumn fx:id="colItems"   text="Items"   prefWidth="80"/>
+            <TableColumn fx:id="colTotal"   text="Total"   prefWidth="120"/>
+        </columns>
+        <placeholder><Label text="No sales recorded yet"/></placeholder>
+    </TableView>
+</VBox>

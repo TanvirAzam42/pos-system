@@ -1,0 +1,202 @@
+/* ── Root ── */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+/* ── Tab Pane ── */
+.tab-pane .tab {
+    -fx-padding: 8 20;
+    -fx-font-size: 13px;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #2c3e50;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ── Top bar ── */
+.top-bar {
+    -fx-background-color: #2c3e50;
+    -fx-alignment: CENTER_LEFT;
+}
+.bar-label {
+    -fx-text-fill: #bdc3c7;
+    -fx-font-size: 12px;
+}
+.top-bar .text-field, .top-bar .combo-box {
+    -fx-background-color: #3d5166;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #7f8c8d;
+    -fx-border-color: #4a6278;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+/* ── Status bar ── */
+.status-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #dfe6e9;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ── Section title ── */
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* ── Form labels ── */
+.form-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    -fx-background-color: #2980b9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #3498db; }
+.btn-primary:pressed { -fx-background-color: #1a6a9a; }
+
+.btn-checkout {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 12 0;
+    -fx-cursor: hand;
+}
+.btn-checkout:hover { -fx-background-color: #2ecc71; }
+.btn-checkout:pressed { -fx-background-color: #1e8449; }
+
+.btn-sm {
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #2c3e50;
+    -fx-background-radius: 4;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4;
+    -fx-padding: 5 12;
+    -fx-cursor: hand;
+}
+.btn-sm:hover { -fx-background-color: #dfe6e9; }
+
+.btn-danger-sm {
+    -fx-background-color: #fadbd8;
+    -fx-text-fill: #c0392b;
+    -fx-background-radius: 4;
+    -fx-border-color: #f1948a;
+    -fx-border-radius: 4;
+    -fx-padding: 5 12;
+    -fx-cursor: hand;
+}
+.btn-danger-sm:hover { -fx-background-color: #f1948a; -fx-text-fill: white; }
+
+/* ── Tables ── */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dfe6e9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header {
+    -fx-background-color: #2c3e50;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.table-row-cell:odd  { -fx-background-color: #f9fafb; }
+.table-row-cell:even { -fx-background-color: white; }
+.table-row-cell:selected {
+    -fx-background-color: #d6eaf8;
+    -fx-text-fill: #1a252f;
+}
+.table-row-cell:hover {
+    -fx-background-color: #eaf4fb;
+}
+
+/* ── Totals section ── */
+.total-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555;
+}
+.total-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+.grand-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a252f;
+}
+.grand-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27ae60;
+}
+
+/* ── Summary cards (Sales screen) ── */
+.summary-card {
+    -fx-background-color: white;
+    -fx-border-color: #dfe6e9;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14 18;
+    -fx-alignment: CENTER;
+}
+.card-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #95a5a6;
+    -fx-font-weight: bold;
+}
+.card-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* ── Charts ── */
+.chart {
+    -fx-background-color: white;
+    -fx-border-color: #dfe6e9;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+.chart-title { -fx-font-size: 13px; -fx-font-weight: bold; }
+.chart-plot-background { -fx-background-color: #fafafa; }
+.default-color0.chart-bar { -fx-bar-fill: #3498db; }
+.default-color1.chart-bar { -fx-bar-fill: #2ecc71; }
+.default-color2.chart-bar { -fx-bar-fill: #e67e22; }
+
+/* ── TextField / ComboBox ── */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6 10;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #3498db;
+}
+
+/* ── Separator ── */
+.separator .line {
+    -fx-border-color: #dfe6e9;
+    -fx-border-width: 1 0 0 0;
+}
